@@ -19,4 +19,5 @@ const N={L:'Listening',P:'Word games',R:'Reading',W:'Writing',S:'Speaking (your 
 function res(){$('#bars').innerHTML=Object.keys(N).map(k=>`<div class="row"><span>${N[k]}</span><span>${st[k]==null?'not done':st[k]+'%'}</span></div><div class="bar"><i style="width:${st[k]||0}%"></i></div>`).join('')}
 $('#copy').onclick=async()=>{const t=`Lesson ${D.n}: ${D.t}\nName: ${st.name||''}\n`+Object.keys(N).map(k=>N[k]+': '+(st[k]==null?'not done':st[k]+'%')).join('\n')+(st.text?'\n\nMy writing:\n'+st.text:'');try{if(navigator.share&&/Mobi|Android/i.test(navigator.userAgent))await navigator.share({text:t});else{await navigator.clipboard.writeText(t);$('#copied').textContent='Copied. Paste it in a message to your teacher.'}}catch(e){if(e.name!='AbortError')$('#copied').textContent=t}};
 document.querySelectorAll('[data-slow]').forEach(b=>b.onclick=()=>{const a=b.parentNode.querySelector('audio');a.playbackRate=a.playbackRate==1?.8:1;b.textContent=a.playbackRate==1?'Play slowly':'Normal speed'});
-show(location.hash.slice(1)||'L')})();
+$('#go').onclick=()=>show('L');document.querySelectorAll('#Z [data-t],#Z [data-abc]').forEach(b=>b.onclick=()=>{if(b.dataset.abc){if(window._a)_a.pause();window._a=new Audio('../assets/abc/'+b.dataset.abc+'.mp3');_a.play()}else say(b.dataset.t)});
+show(location.hash.slice(1)||'Z')})();
