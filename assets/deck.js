@@ -17,6 +17,7 @@ document.getElementById('nx').onclick=next;document.getElementById('pv').onclick
 let moved=false;
 st.addEventListener('click',e=>{if(moved){moved=false;return}if(e.target.closest('a,button,input,canvas,.tl,[contenteditable]'))return;const t=e.target.closest('.trig');if(t){t.classList.add('gone');return}
  const um=e.target.closest('[data-act=unmem]');if(um){const b=um.parentNode.querySelector(`[data-back="${um.dataset.cid}"]`);b&&b.classList.remove('gone');return}
+ const ln=e.target.closest('[data-act=line]');if(ln){if(+ln.dataset.n==step+1){next();say(ln.innerText.replace(/^\w:\s*/,''))}else{ln.classList.add('no');setTimeout(()=>ln.classList.remove('no'),600)}return}
  const xo=e.target.closest('[data-act=xo]');if(xo){const n=((+xo.dataset.n||0)+1)%3;xo.dataset.n=n;[1,2].forEach(q=>xo.parentNode.querySelector(`[data-on="${xo.dataset.cid}-${q}"]`).classList.toggle('vis',q==n));return}
  const o=e.target.closest('[data-act^=opt]');if(o){o.classList.add(o.dataset.act=='opt1'?'ok':'no');return}
  const v=e.target.closest('[data-act=seen]');if(v){v.classList.toggle('seen');if(!v.dataset.say)return}
