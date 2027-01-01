@@ -24,3 +24,5 @@ a{color:inherit;text-decoration:none}
 #pr{position:fixed;left:0;top:0;height:4px;background:#FFC145;transition:width .3s;z-index:9}
 :focus-visible{outline:3px solid #FFC145;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important}}
+
+[data-clip]{cursor:pointer}[data-on]{opacity:0;transform:scale(.3);transition:.25s;pointer-events:none}[data-on].vis{opacity:1;transform:none}
